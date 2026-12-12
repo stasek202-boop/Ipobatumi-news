@@ -1,7 +1,16 @@
 # Элиава 32 (La Batumi Familia, 49,7 м²): цена 88 600 $ -> 92 000 $. Запуск: python3 price-eliava32.py <корень сайта>
 import os, re, sys, glob, shutil, time
-root = sys.argv[1]
 PAGE = "kvartira-la-batumi-familia-49-m2.html"
+if len(sys.argv) > 1:
+    root = sys.argv[1]
+else:
+    found = [os.path.dirname(p) for p in glob.glob(os.path.expanduser("~") + "/**/" + PAGE, recursive=True)]
+    roots = [r for r in found if "backup" not in r and os.path.basename(r) not in ("en", "ka")
+             and os.path.exists(os.path.join(r, "index.html"))]
+    if len(roots) != 1:
+        sys.exit("STOP: site folder not determined: %s" % roots)
+    root = roots[0]
+print("site", root)
 PAIRS = [("$88 600", "$92 000"), ("$88,600", "$92,000"), ('"price": 88600', '"price": 92000'),
          ("$1 780", "$1 850"), ("$1,780", "$1,850"), ("≈ $510", "≈ $530")]
 card = re.compile(r"<article\b(?:(?!</article>).)*</article>", re.S)
@@ -29,3 +38,4 @@ for d in ("", "en", "ka"):
             total += 1
             print("changed", rel)
 print("files", total, "backup", backup)
+print("OK" if total else "nothing to change")
