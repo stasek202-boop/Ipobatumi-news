@@ -11,8 +11,8 @@ def make(b,d):
     span,h4,price=L[d]
     b=b.replace(OLD,SLUG).replace('angisa78-49-cover.webp',PRE+'-cover.webp')
     b=re.sub(r'(<img [^>]*alt=")[^"]*(")',lambda m:m[1]+h4+m[2],b,count=1)
-    if '<small>' in b: b=re.sub(r'<small>.*?</small>',lambda m:'<small>'+span+'</small>',b,count=1,flags=re.S)
-    else: b=re.sub(r'(<span style="font-size:13px[^"]*">).*?(</span>)',lambda m:m[1]+span+m[2],b,count=1,flags=re.S)
+    if '<span style="font-size:13px' in b: b=re.sub(r'(<span style="font-size:13px[^"]*">).*?(</span>)',lambda m:m[1]+span+m[2],b,count=1,flags=re.S)
+    else: b=re.sub(r'<small>.*?</small>',lambda m:'<small>'+span+'</small>',b,count=1,flags=re.S)
     b=re.sub(r'(<h4[^>]*>).*?(</h4>)',lambda m:m[1]+h4+m[2],b,count=1,flags=re.S)
     b,n=re.subn(r'\$85[  ,]?000',price,b)
     assert n>=1,('price not found',b)
